@@ -1,0 +1,14 @@
+# 系统与工具噪声
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak
+
+# 构建产物
+build/
+dist/
+node_modules/
+
+# 说明：.eprj3 为文件夹工程（JSON，Git 友好），测试工程必须入库；
+# CLI 运行日志（runs/）为评审材料，同样入库。
