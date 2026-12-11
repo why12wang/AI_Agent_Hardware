@@ -1,0 +1,5 @@
+
+'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+���������ļ���
+[1211/223243.197:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"stage":"export2","tabReady":true,"protel2Saved":true,"protel2Size":20341,"jlceda":"empty","bomSaved":true,"bomSize":2178},"logs":[],"durationMs":1994}

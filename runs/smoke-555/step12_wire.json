@@ -1,0 +1,5 @@
+
+'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+���������ļ���
+[1211/222358.995:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"stage":"wire","wiresOk":47,"wireFails":[],"flagsOk":26,"flagFails":[],"nc":{"primitiveId":"7c540a57f6a5c2c0","pinId":"7c540a57f6a5c2c0-e15","noConnect":true},"persist":{"ok":true,"value":{"waitedMs":1316,"pendingDocs":[]}}},"logs":[],"durationMs":2986}

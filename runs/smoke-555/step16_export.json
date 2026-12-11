@@ -1,0 +1,5 @@
+
+'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+���������ļ���
+[1211/223206.634:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"stage":"export","net":"empty","pngSaved":true,"pngName":"breath-555-sch.png","pngSize":917429},"logs":[],"durationMs":5895}
