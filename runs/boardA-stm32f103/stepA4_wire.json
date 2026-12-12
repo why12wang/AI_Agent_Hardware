@@ -1,0 +1,6 @@
+
+'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+���������ļ���
+[1212/194359.596:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":false,"error":{"code":"EXECUTION_ERROR","message":"Error: SCH_DrcUtil: doctype(0) not support check sch drc","cause":{"name":"Error"}}}
+EXECUTION_ERROR: Error: SCH_DrcUtil: doctype(0) not support check sch drc

@@ -1,0 +1,5 @@
+
+'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+���������ļ���
+[1212/193547.576:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"deletedBoard1_1":true,"structure":[{"name":"Board1","sch":{"name":"Schematic1_1","uuid":"81568853914030a6","pages":[{"name":"P1","uuid":"363fedc081aaf1ce"}]},"pcb":{"name":"PCB1","uuid":"1c052df343b818c1"}},{"name":"Panel1"},{"name":"PCB2"},{"name":"Schematic1"}]},"logs":[],"durationMs":3264}
