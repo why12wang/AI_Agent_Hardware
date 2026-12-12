@@ -1,0 +1,5 @@
+
+'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+���������ļ���
+[1212/190202.984:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"results":[{"ref":"C5","stage":"update","ok":true},{"ref":"R2","stage":"update","ok":true},{"ref":"C4","stage":"update","ok":true}],"verifyName":{"C5":"={Value}","R2":"={Value}","C4":"={Value}"},"violationCount":0,"violations":[]},"logs":[],"durationMs":4491}
