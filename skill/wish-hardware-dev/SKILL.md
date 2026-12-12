@@ -41,6 +41,16 @@
 - 电源/地线加宽（≥20mil 或按电流），信号线默认 10mil；晶振走线包地、不打孔。
 - 自动布线用超高速引擎 `startAutoRouting({ optimization: 2 })`，布完跑 `pcb_Drc.check()`（含原理图-PCB 网表比对），必须 0 违例、0 未布通。
 
+### STM32 最小系统常见附加项（用户规范 2026-12-12）
+
+设计 STM32 最小系统板时，在核心电路（电源/复位/晶振/SWD）之外按需加入以下附加项：
+
+- **USB 接口**：兼做供电和 CH340 串口转接（"一键下载"电路），D+/D- 经 CH340 接 USART1，支持串口下载与供电二合一。
+- **按键/LED**：至少一个用户按键 + 一个 PC13 指示灯。
+- **排针引出**：把全部 GPIO 接到 2.54mm 排针，方便接杜邦线和扩展板。
+- **ADC 参考源**：高要求场合用 TL431 或专用基准代替直接接 VDD。
+- **ESD 保护**：USB 口加 TVS（USBLC6-2SC6）。
+
 ## 已验证的 API 要点（详见 docs/devlog.md 踩坑记录）
 
 - 器件：`lib_Device.search` / `sch_SourcePrimitiveComponent.add`；**移动后必须 `replace()` 重绑器件**。
