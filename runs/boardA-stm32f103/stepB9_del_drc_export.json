@@ -1,0 +1,5 @@
+
+'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+���������ļ���
+[1212/201242.592:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"deletedNets":["GND","GND","GND","GND","GND","GND"],"rebuilt":[],"drcPassed":false,"drcDetail":{"state":"failed","totalCount":3,"failedItems":0,"violations":[{"ruleName":"Common","errorType":"No Connection","layerIds":[1],"position":{"x":271.17999999999995,"y":312.9499999999999},"obj1":"5f3145f4f133585de25","obj1Type":"SMD Pad","explanation":"Common","globalIndex":"err131"},{"ruleName":"Common","errorType":"No Connection","layerIds":[1],"position":{"x":274.0145,"y":278.3455},"obj1":"4becabac13e89c42","obj1Type":"Track","explanation":"Common","globalIndex":"err132"},{"ruleName":"Common","errorType":"No Connection","layerIds":[1],"position":{"x":349.9200000000001,"y":306.6499999999999},"obj1":"5f3145f4f133585de29","obj1Type":"SMD Pad","explanation":"Common","globalIndex":"err133"}],"checkedAt":1797077570476},"gerberSaved":true,"bomSaved":true,"pnpSaved":true,"pngSaved":true},"logs":[],"durationMs":11739}

@@ -1,0 +1,5 @@
+
+'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+���������ļ���
+[1212/200343.988:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"keys":["primitiveId","net","padNumber"],"proto":["constructor","__defineGetter__","__defineSetter__","hasOwnProperty","__lookupGetter__","__lookupSetter__","isPrototypeOf","propertyIsEnumerable","toString","valueOf","__proto__","toLocaleString"],"hasGetStateX":"undefined","hasToAsync":"undefined","hasToSync":"undefined","asyncKeys":null,"asyncGetStateX":null,"json":"{\"primitiveId\":\"e24\",\"net\":\"VBUS\",\"padNumber\":\"1\"}"},"logs":[],"durationMs":7}

@@ -52,3 +52,25 @@
 8. **`importChanges` 须传 `force=true`** 才跳过确认框并等待导入完成；导入后要回读器件数与网表核对，不要重复发起导入。
 
 - 待办：Skill 骨架充实（把 step21–step33 的 PCB 链路并入六环节工作流）、板型 A（STM32F103C8T6 最小系统板）、板型 B（高云 FPGA）。
+
+### 板型 A 原理图完成（commit 7edcabb，已推送）
+
+- 工程 `boards/boardA-stm32f103/`：21 器件全部落 LCSC 编号（STM32F103C8T6 / AMS1117-3.3 / 8MHz 晶振 3225 / 阻容 / MicroUSB / 轻触开关 / 1x4 排针），66 条单组桩线按 net 名合并，35 处 NC，**ERC 0 违例**，网表逐脚核对与设计一致。
+
+### 板型 A PCB 全流程完成：DRC 0 违例
+
+- 板框 1800×1600 mil（45.7×40.6mm，满足 ≤50×50mm）；`importChanges(undefined,true)` 导入 21 器件。
+- 布局按规范化约束：MCU 居中、4 颗去耦贴 VDD/VDDA 引脚（<3mm）、晶振贴 MCU、MicroUSB/SWD 排针靠板边、电源区（J1→AMS1117→指示）独立分区。
+- 自动布线（超高速引擎）后做规范化返工：清线（`clearRouting`）重排一次（C1/C2 焊盘间距、C7/C8/C9 与相邻焊盘间距、J1 板边距），U2/C9/R3 下移腾出 USB 槽孔避让走廊；GND 双层铺铜（`pcb_PrimitivePour` solid，板框内缩 20mil）。
+- Micro-USB 外壳 Slot Region 与走线的间距问题是本次主要战场（见踩坑 9–11），最终以「删穿槽孔线段 + 底层 GND 母线 + 过孔 + 安全走廊手布」收口。
+- 终态：**PCB DRC 0 违例**（Safe Spacing / No Connection 全清），Gerber、PCB BOM、坐标文件、板图 PNG 四件套入 `runs/boardA-stm32f103/`；.eprj3 工程副本迁入 `boards/boardA-stm32f103/eprj3/`。
+
+### 踩坑记录（续二）
+
+9. **走线与已有图元相交会被原生分割成多段**：`pcb_PrimitiveLine.create` 一条线可能被拆成 2–3 个独立图元，`delete(返回id)` 只删其中一段，其余残段留着会继续报违例/悬空。批量删除按端点坐标匹配全部分段，删完回读核对。
+10. **Micro-USB 封装的 Slot Region（外壳固定槽）DRC 间距是 1.18mm(46.5mil)**，但极速布线引擎只按 5.98mil 通用间距避让，会贴着甚至穿过槽孔布 GND/VBUS；引擎日志里 `violations 0` 不代表 DRC 通过。对策：定位违例线段删除；GND 交给铺铜+手布安全走廊（槽孔带下方 y≥370 的横向走廊实测安全）；布局时电源器件之间预留 ≥80mil 走线走廊。
+11. **铺铜不计入连通性判定**：铺铜存在时孤立 GND 焊盘仍报 "No Connection"。关键网络必须用走线连通，铺铜只作辅助/屏蔽。`No Connection` 同时会标记悬空线端（删线后的残桩要一并清理）。
+12. **焊盘/槽孔几何可读**：`pcb_PrimitiveComponent.getState_Pads()` 返回 `{primitiveId(短id), net, padNumber}`；`pcb_PrimitivePad.get(器件前缀+短id)` 读 x/y/rotation/`pad:['RECT',w,h]`/`hole:['SLOT',w,h]`。槽孔 Slot Region 也走同一入口。
+13. **返工组合拳**：`pcb_Document.clearRouting()` 一键清导线+过孔 → `pcb_PrimitiveComponent.modify()` 调位 → `startAutoRouting({optimization:2})` 重布 → `pcb_PrimitivePour.rebuildAllCopperRegions()` 重建铺铜 → DRC。铺铜创建：`pcb_PrimitivePour.create('GND', layer, pcb_MathPolygon.createPolygon(['R',x,y,w,h,0,0]), 'solid', false, name, priority, 10, false)`。
+
+- 待办：板型 B（高云 GW1N-LV1QN48C6/I5 FPGA 最小系统板）、T1–T3 测试实测记录（deepseek+chatgpt）、演示视频、README 完稿（截止 2027-02-12）。

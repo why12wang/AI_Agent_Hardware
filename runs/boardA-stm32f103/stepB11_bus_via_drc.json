@@ -1,0 +1,5 @@
+
+'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+���������ļ���
+[1212/202026.711:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"vias":["392a2ebd89b28d86","478301a276ad5003","25ce69468a54c465"],"bus":"7b9e4c0cbeca7700","rebuilt":[],"drcPassed":false,"drcDetail":{"state":"failed","totalCount":1,"failedItems":0,"violations":[{"ruleName":"copperThickness1oz","errorType":"Safe Spacing","layerIds":[1],"position":{"x":169.684,"y":370},"obj1":"b3ee15510cc98b70","obj1Type":"Track","obj2":"1c1ac5487bf24397","obj2Type":"Track","explanation":"copperThickness1oz","minDistance":0,"clearance":0.40157,"globalIndex":"err138"}],"checkedAt":1797078035357},"gerberSaved":true,"bomSaved":true,"pnpSaved":true,"pngSaved":true},"logs":[],"durationMs":12602}
