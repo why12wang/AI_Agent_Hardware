@@ -27,3 +27,28 @@
 5. TP4056 数据手册口径：TEMP 直接接 GND = 关闭电池温度检测、充电功能正常；CE 高电平使能、低电平禁止充电。
 
 - 待办：ATTRMATCHCODE warning 定位、Skill 骨架充实、板型 A（STM32F103C8T6 最小系统板）。
+
+## 2026-12-12
+
+### ATTRMATCHCODE 警告清零
+
+- 根因：器件属性 `Name`（匹配码）被写成字面型号（如 `CC0603KRX7R9BB104`），而规范写法是公式 `={Value}`（跟随 Value 显示）。C5/R2/C4 三处因此触发 ATTRMATCHCODE warning。
+- 修复：`sch_SourcePrimitiveComponent.get()` 读取整表属性 → 剔除结构保留键（Symbol/Device/Footprint/Unique ID 等，出现在 properties 中会被整次拒绝）→ `Name` 改为 `={Value}` → `update()` 整表提交。
+- 结果：**ERC/DRC 0 违例**（violationCount: 0），网表/BOM/PNG 重新导出。BOM 等产物不受影响（Name 仅影响显示）。
+
+### 冒烟测试补完：PCB 全流程（板框→导入→布局→自动布线→DRC→Gerber）
+
+- 板框：2000×1600 mil 矩形，BOARD_OUTLINE（layerId 11）折线。
+- 导入：`pcb_Document.importChanges(undefined, true)` 强制导入 21 个器件（含封装与网络），回读网表核对 21 位号齐全（15 个网络、64 焊盘）。
+- 布局：功能分区——电源区（J1 Type-C / TP4056 充电）居左、电池区（J2/C6）居中、555 呼吸灯区居右，`pcb_PrimitiveComponent.modify()` 逐件移动（21/21 成功）。
+- 自动布线：`pcb_Document.startAutoRouting({ optimization: 2 })`（超高速引擎），轮询 job 至 completed：**18 过孔、229 导线、0 违例、0 未布通**，双层（顶/底层）布线。
+- PCB DRC：`pcb_Drc.check()` **通过**（含原理图-PCB 网表一致性比对）。
+- 导出：Gerber（zip）、PCB BOM（csv）、坐标文件 PickAndPlace（csv）、板图 PNG，全部入 `runs/smoke-555/`。
+
+### 踩坑记录（续）
+
+6. **ATTRMATCHCODE 的真实含义**：校验器件属性 `Name` 与规范写法的匹配码一致性。库放置/rebind 后 Name 可能是字面型号，统一改 `={Value}` 即可；改属性值用 `update()` 整表提交，`updateAttribute()` 只改属性的显示与位置、不改值。
+7. **PCB 器件移动用画布层 `pcb_PrimitiveComponent.modify()` 是安全的**，不存在原理图 `sch_SourcePrimitiveComponent.update()` 清空 Device/Footprint 绑定的问题。
+8. **`importChanges` 须传 `force=true`** 才跳过确认框并等待导入完成；导入后要回读器件数与网表核对，不要重复发起导入。
+
+- 待办：Skill 骨架充实（把 step21–step33 的 PCB 链路并入六环节工作流）、板型 A（STM32F103C8T6 最小系统板）、板型 B（高云 FPGA）。
