@@ -90,3 +90,10 @@
 16. **解除 NC**：`sch_SourcePin.setNoConnect({primitiveId, pinId, noConnect:false})` 幂等可逆；改接前先解除 NC 再加桩线。`sch_SourcePrimitiveWire.removePinWires({primitiveId, pinId})` 可精确删除某引脚全部走线，适合“同一引脚改网名”场景。
 
 - 待办：板型A 升级 PCB（导入 15 新件、板框可能需扩、重布线 DRC 0）、板型 B、T1–T3 实测、演示视频、README 完稿。
+
+### 补记（同日）：排针改型 1x20×2 → 1x16×2 + 1x8
+
+- 1x20 排针焊盘跨距 1900mil（含焊盘 1963mil），放进申报上限 50×50mm（1968mil）板框后两侧只剩 2.5mil，无法满足板边距规则且不可制造；改型为 **J3=PZ2.54-1*16（PA 口）、J4=PZ2.54-1*16（PB 口）、J5=2.54-1*8（PC/PD+电源）**，单排跨距 1563mil，左右/底边放置余量充足，40 路引出定义不变。
+- 系统库无 `2.54-1*16` 直针名（add 报 DEVICE_NOT_FOUND），检索命中 `PZ2.54-1*16` 顶替；`2.54-1*8` 有直针。**系统库 search 索引不全**（如 `2.54-1*8` 可 add 但搜不到），选型时以 add 试放为准。
+- ERC 现象确认：**单引脚网络的桩线悬空端会报 SHOWDANDLING（$1N* 自动网名）**，网络补齐第二端即自动清零（27 条报警在 J3/J4 落位后归零）。
+- 原理图 v3 终态：38 器件、ERC **0 违例**，netlist-v3-protel2.txt 40 路排针逐脚核对通过。
