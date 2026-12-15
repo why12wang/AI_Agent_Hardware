@@ -74,3 +74,19 @@
 13. **返工组合拳**：`pcb_Document.clearRouting()` 一键清导线+过孔 → `pcb_PrimitiveComponent.modify()` 调位 → `startAutoRouting({optimization:2})` 重布 → `pcb_PrimitivePour.rebuildAllCopperRegions()` 重建铺铜 → DRC。铺铜创建：`pcb_PrimitivePour.create('GND', layer, pcb_MathPolygon.createPolygon(['R',x,y,w,h,0,0]), 'solid', false, name, priority, 10, false)`。
 
 - 待办：板型 B（高云 GW1N-LV1QN48C6/I5 FPGA 最小系统板）、T1–T3 测试实测记录（deepseek+chatgpt）、演示视频、README 完稿（截止 2027-02-12）。
+
+## 2026-12-15 板型A 升级：五项附加规范落原理图（v2，ERC 0）
+
+- 去重判定（“别整重复了”）：PC13 指示灯=已有 LED2、复位键=已有 SW1、MicroUSB=已有 J1，均不重复添加；新增 15 个器件：CH340C（U3，串口转接+一键下载）、USBLC6-2SC6（U4，USB TVS）、TL431ACDBVRE4（U5，ADC 基准）+ R5 220R/R6 3.3k/R7 10k/C10、S8050×2（Q1/Q2）+ R9/R10（一键下载管）、SW2+R8（用户按键挂 PA0）、2.54-1*20×2（J3/J4 全 GPIO 排针）、C11（CH340 V3 去耦）。
+- 一键下载拓扑：RTS#→R9→Q1→拉 BOOT0；DTR#→R10→Q2→拉 NRST；Q1/Q2 发射极接地。CH340N 无 DTR#，**换型 CH340C**（16 脚）后补齐。
+- USB 数据链：J1.D+/D- → USBLC6 通道（1/6=D+，3/4=D-，5=VBUS，2=GND）→ CH340C UD+/UD-，同名网合并。TL431 基准：VBUS→R5→VREF_3V3（U5 阴极），R6/R7 分压出 VREF_ADJ 进 REF 脚，C10 滤波；**U1.VDDA 与 C6 从 3V3 改挂 VREF_3V3**（removePinWires 后重接）。
+- 全 GPIO 引出：37 路 GPIO+3V3/GND/VBUS 分两排 1x20（J3：PA0–PA15+PB0–PB3；J4：PB4–PB15+PC13–15+PD0/1+电源），PA9/PA10 并入 UART_TX/RX、PA13/14 并入 SWDIO/SWCLK、PC13 并入 ULED_K。
+- 工程量：解除 34 处旧 NC、新增 9 处 NC（CH340 未用脚/TL431 空脚，J1.ID 保留）、118 条单组桩线；导线总数 66→182。ERC **0 违例**，网表逐脚核对通过（netlist-v2-protel2.txt）。
+
+### 踩坑记录（续三）
+
+14. **`sch_SourcePrimitiveComponent.replace()` 引脚号集合不一致会被拒**（REPLACE_REJECTED，如 CH340N 8 脚换 CH340C 16 脚）；换不同引脚数器件用 `remove()` + `add()`，新旧 primitiveId 会变，后续连线/属性脚本要用新 id。
+15. **ATTRMATCHCODE 两种处方**：阻容类 Name 改 `={Value}` 即清；器件模板自带 `={Manufacturer Part}` 的（三极管/IC）不要动 Value，Name 保持/改回 `={Manufacturer Part}` 才是根治——试过 `={Value}`、改 Value 为编号、Name 写字面值均无效（stepC5/C6/C8 三轮试验记录在案）。
+16. **解除 NC**：`sch_SourcePin.setNoConnect({primitiveId, pinId, noConnect:false})` 幂等可逆；改接前先解除 NC 再加桩线。`sch_SourcePrimitiveWire.removePinWires({primitiveId, pinId})` 可精确删除某引脚全部走线，适合“同一引脚改网名”场景。
+
+- 待办：板型A 升级 PCB（导入 15 新件、板框可能需扩、重布线 DRC 0）、板型 B、T1–T3 实测、演示视频、README 完稿。

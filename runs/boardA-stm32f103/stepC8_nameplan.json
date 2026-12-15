@@ -1,0 +1,3 @@
+
+[1215/185801.802:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":[{"ref":"Q1","ok":true},{"ref":"Q2","ok":true},{"ref":"U3","ok":true},{"plan":"A Name={Manufacturer Part}","drc":{"count":0,"list":[]}}],"logs":[],"durationMs":3368}
