@@ -1,0 +1,3 @@
+
+[1216/213350.069:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"modified":true,"rebuilt":[],"drcPassed":true},"logs":[],"durationMs":6100}

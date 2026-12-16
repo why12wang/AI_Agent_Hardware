@@ -1,0 +1,3 @@
+
+[1216/213257.036:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA)
+{"ok":true,"value":{"rounds":[{"round":1,"violations":37,"actions":43,"unfixable":16},{"round":2,"violations":1,"actions":1,"unfixable":1}],"lastActions":[{"id":"401556b7c8bbc043","net":"3V3","w":6,"unfixable":true,"at":[277,812]}],"drcPassed":false,"finalWidthDist":{"3V3@20":63,"3V3@10":72,"3V3@6":9,"3V3@5":2,"GND@20":146,"GND@10":105,"GND@5":14,"V3@20":7,"V3@10":1,"VBUS@10":23,"VBUS@20":38,"VBUS@6":3,"VBUS@5":3,"VREF_3V3@10":26,"VREF_3V3@20":30,"VREF_3V3@5":3,"GND@6":2,"VREF_3V3@6":1}},"logs":[],"durationMs":10272}
