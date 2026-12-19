@@ -1,0 +1,17 @@
+const out = {};
+const p = await eda.dmt_Project.getCurrentProjectInfo();
+const pcbUuid = p.data[0].pcb.uuid;
+const tabId = await eda.dmt_EditorControl.openDocument(pcbUuid);
+out.tab1 = tabId;
+const closed = await eda.dmt_EditorControl.closeDocument(tabId);
+out.closed = closed;
+await new Promise(r => setTimeout(r, 3000));
+const tab2 = await eda.dmt_EditorControl.openDocument(pcbUuid);
+out.tab2 = tab2;
+await eda.dmt_EditorControl.waitForDocumentReady(tab2);
+await eda.dmt_EditorControl.activateDocument(tab2);
+const ids = await eda.pcb_PrimitiveLine.getAllPrimitiveId();
+out.lines = ids.length;
+const passed = await eda.pcb_Drc.check(true, false, false);
+out.drcPassed = passed;
+return out;
