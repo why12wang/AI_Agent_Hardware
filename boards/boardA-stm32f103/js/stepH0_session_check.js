@@ -1,0 +1,10 @@
+const out = {};
+const p = await eda.dmt_Project.getCurrentProjectInfo();
+const pcbUuid = p.data[0].pcb.uuid;
+const tabId = await eda.dmt_EditorControl.openDocument(pcbUuid);
+await eda.dmt_EditorControl.waitForDocumentReady(tabId);
+await eda.dmt_EditorControl.activateDocument(tabId);
+out.lines = (await eda.pcb_PrimitiveLine.getAllPrimitiveId()).length;
+out.drcPassed = await eda.pcb_Drc.check(true, false, false);
+out.tabId = tabId;
+return out;

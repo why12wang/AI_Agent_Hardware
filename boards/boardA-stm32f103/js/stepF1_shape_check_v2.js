@@ -27,6 +27,13 @@ for (const id of await eda.pcb_PrimitiveVia.getAllPrimitiveId()) {
   const s = o[0] || o;
   viaKeys.add(nk(await s.getState_X(), await s.getState_Y()));
 }
+// 焊盘中心（进焊盘/分支节点豁免用）
+const padKeys = new Set();
+for (const id of await eda.pcb_PrimitivePad.getAllPrimitiveId()) {
+  const o = await eda.pcb_PrimitivePad.get([id]); if (!o) continue;
+  const s = o[0] || o;
+  padKeys.add(nk(await s.getState_X(), await s.getState_Y()));
+}
 // 节点合并：坐标相差 ≤0.1mil 的端点视为同一物理点（代表键=首次出现点的 2dp 坐标），避免微缝拆点
 function nk(x, y) {
   const _cells = nk._c = nk._c || {}; const _rep = nk._r = nk._r || {};
@@ -78,7 +85,9 @@ for (const k of Object.keys(groups)) {
       // A1 豁免：一侧为链端短线（进焊盘末弯）
       const endA = nodeMap[nk(a.ox, a.oy)].length === 1 && a.seg.len <= 30;
       const endB = nodeMap[nk(b.ox, b.oy)].length === 1 && b.seg.len <= 30;
-      if (!(endA || endB)) {
+      // 豁免补充：拐点落在焊盘/过孔节点上 = 分支/进焊盘节点，不是线体弯折
+      const isPadNode = padKeys.has(key);
+      if (!(endA || endB || isVia || isPadNode)) {
         out.a1.push({ net: a.seg.net, layer: a.seg.layer, at: [cx, cy], included: Math.round(ang * 10) / 10, turn: Math.round((180 - ang) * 10) / 10, segs: [a.seg.id, b.seg.id] });
       }
     }
@@ -87,14 +96,16 @@ for (const k of Object.keys(groups)) {
     const near = bends.filter(o => Math.hypot(o.x - bd.x, o.y - bd.y) <= 60).length;
     if (near > 3) out.b1.denseBends.push({ net: bd.net, layer: bd.layer, at: [Math.round(bd.x), Math.round(bd.y)], bendsIn120mil: near });
   }
-}
-for (const s of segs) {
-  const endFree = false; // 占位
-  const minLen = Math.max(20, 3 * s.w);
-  if (s.len < minLen) {
-    // B1 豁免：任一端为链端引出（进焊盘），但 <5mil 仍违规
-    // 重新取 nodeMap 判定代价高，近似：长度 ≥5mil 且短于阈值的段先收进候选，豁免在修复阶段按链端剔除
-    out.b1.shortSegments.push({ id: s.id, net: s.net, len: Math.round(s.len * 10) / 10, min: minLen, w: s.w });
+  // B1 短段（组内判定，带豁免）：任一端为链端/焊盘/过孔节点的引出段豁免；<5mil 残桩仍违规
+  for (const s of gs) {
+    const minLen = Math.max(20, 3 * s.w);
+    if (s.len < minLen) {
+      const k1 = nk(s.x1, s.y1), k2 = nk(s.x2, s.y2);
+      const free1 = nodeMap[k1].length === 1 || viaKeys.has(k1) || padKeys.has(k1);
+      const free2 = nodeMap[k2].length === 1 || viaKeys.has(k2) || padKeys.has(k2);
+      if ((free1 || free2) && s.len >= 5) continue;
+      out.b1.shortSegments.push({ id: s.id, net: s.net, len: Math.round(s.len * 10) / 10, min: minLen, w: s.w });
+    }
   }
 }
 out.b1.shortSegments = out.b1.shortSegments.slice(0, 120);
@@ -106,4 +117,5 @@ out.stats = {
   w1: out.w1.length, a1: out.a1.length,
   b1Short: out.b1.shortSegments.length, b1Dense: out.b1.denseBends.length
 };
+await eda.sys_FileSystem.saveFileToFileSystem('U:\\AI_Agent_Hardware\\runs\\boardA-stm32f103\\stepF1_check_result.json', new Blob([JSON.stringify(out)]));
 return out;
