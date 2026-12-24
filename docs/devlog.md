@@ -152,3 +152,10 @@
 - stepJ4 右上段第一次重铺失败：新 45° 对角贴近 R10(0603) 焊盘角（净距 3.6mil < 6）被 DRC 门禁拦下并回退；**回退后发现 EDA 把共线段合并/拆分，残留重叠碎片（同网重叠 DRC 不报）**，用 stepJ6 全量导出定位后 stepJ7 删 13 段重建 3 段清场（走廊走 R10 焊盘下 y=478 与 GND 链之间）。
 - 教训补记：① 0603 焊盘按 31.5×35.4mil 矩形算净空，45° 对角距焊盘中心 ≥35mil 才稳；② 操作回退后必须导出区域几何核查同网重叠，DRC 对同网重叠无感；③ 共线相邻段会被 EDA 合并，设计/回滚脚本不能再按"原段表"逐条对应。
 - 三查现状：1752 段，W1=0、A1=0、DRC 0；b1Short 462、b1Dense 489（NRST 密集点 14→4，其中 R3 焊盘走廊一处 4 拐点为几何强制，待逐条豁免记录）。
+
+## 2026-12-24 stepK：板型 A 由双层升级为四层（用户拍板：核心板必须四层）
+- 依据：双层布线绕线严重、密集区被迫蛇形碎步（B1 残留 462 短段/489 密集点多为被迫绕线），用户明确"核心板一定要画四层，直接改四层"。
+- 叠层：L1 信号 / L2=Inner1(id 15) GND 平面 / L3=Inner2(id 16) 3V3 平面 / L4 信号；`pcb_Layer.setTheNumberOfCopperLayers(4)` 启用内层，`pcb_Layer.modifyLayer` 改名 GND Layer / 3V3 Layer。
+- 内层平面：`pcb_PrimitivePour.create` 整板铺铜（GND_IN1、3V3_IN2，矩形 20..1910），complexPolygon 必须复用现有 pour 的对象（传裸对象字面量报 "complexPolygon.getSource is not a function"）。rebuildAllCopperRegions + DRC = 0，已存盘。
+- 注意：`getStackup()` 物理叠层表暂不显示内层（physAll 为空，未配置物理叠层配置），不影响 4 层铜层与 Gerber 导出；制造前可补物理叠层参数。
+- SKILL 叠层规则改为核心板一律 4 层（含嘉立创 EDA API 落地配方）。
