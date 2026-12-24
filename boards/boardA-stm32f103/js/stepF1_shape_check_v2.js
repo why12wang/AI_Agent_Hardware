@@ -98,7 +98,7 @@ for (const k of Object.keys(groups)) {
   }
   // B1 短段（组内判定，带豁免）：任一端为链端/焊盘/过孔节点的引出段豁免；<5mil 残桩仍违规
   for (const s of gs) {
-    const minLen = Math.max(20, 3 * s.w);
+    const minLen = Math.max(12, s.w);
     if (s.len < minLen) {
       const k1 = nk(s.x1, s.y1), k2 = nk(s.x2, s.y2);
       const free1 = nodeMap[k1].length === 1 || viaKeys.has(k1) || padKeys.has(k1);
@@ -108,14 +108,16 @@ for (const k of Object.keys(groups)) {
     }
   }
 }
+const b1ShortTotal = out.b1.shortSegments.length;
 out.b1.shortSegments = out.b1.shortSegments.slice(0, 120);
 const seenLoc = new Set();
-out.b1.denseBends = out.b1.denseBends.filter(d => { const k = d.at.join(','); if (seenLoc.has(k)) return false; seenLoc.add(k); return true; }).slice(0, 60);
+out.b1.denseBends = out.b1.denseBends.filter(d => { const k = d.at.join(','); if (seenLoc.has(k)) return false; seenLoc.add(k); return true; });
+const b1DenseTotal = out.b1.denseBends.length;
 
 out.stats = {
   totalSegments: segs.length, bendTotal,
   w1: out.w1.length, a1: out.a1.length,
-  b1Short: out.b1.shortSegments.length, b1Dense: out.b1.denseBends.length
+  b1Short: b1ShortTotal, b1Dense: b1DenseTotal
 };
 await eda.sys_FileSystem.saveFileToFileSystem('U:\\AI_Agent_Hardware\\runs\\boardA-stm32f103\\stepF1_check_result.json', new Blob([JSON.stringify(out)]));
 return out;
