@@ -159,3 +159,9 @@
 - 内层平面：`pcb_PrimitivePour.create` 整板铺铜（GND_IN1、3V3_IN2，矩形 20..1910），complexPolygon 必须复用现有 pour 的对象（传裸对象字面量报 "complexPolygon.getSource is not a function"）。rebuildAllCopperRegions + DRC = 0，已存盘。
 - 注意：`getStackup()` 物理叠层表暂不显示内层（physAll 为空，未配置物理叠层配置），不影响 4 层铜层与 Gerber 导出；制造前可补物理叠层参数。
 - SKILL 叠层规则改为核心板一律 4 层（含嘉立创 EDA API 落地配方）。
+
+## 2026-12-24 stepL：四层后线形整改继续——SWDIO U1 左扇出蛇形清零
+- stepL0–L3 探清 U1 扇出区几何（L2 障碍=PA6 对角墙 sum1670、PB6 过孔 (872.44,845.27)、PB6 对角；焊盘坐标可直接用 pcb_PrimitivePad.get 取 x/y/pad）。
+- stepL4：SWDIO 14 段碎步（密集度最高 13-14 拐/120mil）→ 4 段干净走线（45°→x=850.5 竖直走廊→45° 落点）+ 分支 F1 延长到新 T 节点；全走廊 w5，线宽切换留在过孔节点。
+- 宽度切换避 W1 技法沿用：目标端 24f2e0e4 起点右移 1.97mil（884.25,805.9）保持铜搭接但不形成裸节点。
+- 结果：DRC 0 保持，W1=0/A1=0，b1Short 462→451、b1Dense 489→477，SWDIO 最大密集度 14→6。
