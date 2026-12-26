@@ -1,0 +1,11 @@
+const p = await eda.dmt_Project.getCurrentProjectInfo();
+const pcbUuid = p.data[0].pcb.uuid;
+const tabId = await eda.dmt_EditorControl.openDocument(pcbUuid);
+await eda.dmt_EditorControl.waitForDocumentReady(tabId);
+await eda.dmt_EditorControl.activateDocument(tabId);
+await eda.pcb_PrimitivePour.rebuildAllCopperRegions();
+await new Promise(r => setTimeout(r, 1500));
+const passed = await eda.pcb_Drc.check(true, false, false);
+const saved = await eda.pcb_Document.save();
+const vias = await eda.pcb_PrimitiveVia.getAllPrimitiveId();
+return { drcPassed: passed, saved, viaCount: vias.length };
