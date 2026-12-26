@@ -199,3 +199,13 @@
   - stepM22 导出 v4 四件套（Gerber/BOM/PNP/板图），DRC 0。
 - **教训**：① 批量删除不可逆且 keep-set 图判定不可靠——任何删线必须"分块 + DRC 违规即还原 + 逐块存盘"；② 连接方式优先"拆线端点落过孔中心"（端点触碰确定连通），中点搭接语义未证实；③ 过孔 create 参数依旧孔径在前。
 - 待续：① 3V3 网络门禁瘦身（3V3 走线在 L1/L2 GND 铺铜上可见，瘦身收益直观）；② 其余信号网瘦身与豁免清单；③ GUI 验证铺铜连通（experiments 备份）；④ 物理叠层参数；⑤ 板型B、T1–T3 多模型实测、演示视频、README。
+
+## 2026-12-26 stepN：内层改内电层（信号层→PLANE）与平面网络修正
+
+- **用户发现根因**：层管理器里 GND Layer / 3V3 Layer 类型是"信号层"——信号层不铺铜时过孔显示未连接；电源/地内层应为**内电层（负片）**。
+- **转换（API 已验证）**：① 先删内层两个 POUR（GND_IN1/3V3_IN2）——不删则 `pcb_Layer.modifyLayer(15,{type:'PLANE'})` 返回 false；② `modifyLayer(层号,{type:'PLANE'})` 成功，LAYER 记录 layerType→"PLANE"；③ 重建后内电层自动出 LAYER_FILL 填充（负片铜皮+热焊盘辐条）。
+- **平面网络写在哪**：`LAYER_FILL` 记录每项 `netName`（=铜皮区块网络）。该图元**不在 API 模型**（pcb_PrimitivePoured/Pour/Fill/泛型 Primitive 全部取不到，modify 返回 undefined），只能**改 .epcb2 文件 netName → closeDocument → 重开 → rebuildAllCopperRegions**。
+- **rebuild 网络语义（关键发现）**：重建按网络重算几何并**保留真实网络名**（netlist 存在的 GND/3V3）；假网络名（AAATEST/BBBTEST）会被回退/清空——实测假名下 L15 变"孤铜 1 块"、L16 被回退 GND。用真名 GND/3V3 后：L15=22 块（GND 热焊盘辐条）、L16=8 块（3V3 辐条），两层几何按网络自然分化，DRC 0。
+- **坑**：首次改 netName（3V3）后在旧内存态直接重建被回退成 GND——**改文件 netName 后必须 closeDocument→重开再重建**；重建输出的填充 id 每次都变，不能持久引用。
+- **产出**：板型A v5 四件套（Gerber/BOM/PNP/板图）导出，DRC 0；SKILL 新增「内电层硬规则」章节（转换配方+验收标准）。
+- 待续：① 3V3 网络门禁瘦身；② 其余信号网瘦身与豁免清单；③ 物理叠层参数（介质厚度表）；④ 板型B、T1–T3 多模型实测、演示视频、README。

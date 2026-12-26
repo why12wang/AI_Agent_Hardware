@@ -161,6 +161,18 @@
 - **过孔 create 参数孔径在前**：`pcb_PrimitiveVia.create(net, x, y, holeDiameter, diameter)`。
 - 删线瘦身顺序：先保护"焊盘→过孔"stub 与直插焊盘，其余段按长到短分块试删；长跑线多为连通桥，删不动属正常（GND 298→266 段即到手收益）。
 
+## 内电层（电源/地平面）硬规则（2026-12-26 实测）
+
+- **核心板电源/地内层一律用内电层（PLANE），禁止用信号层**：信号层上过孔不铺铜就显示未连接；内电层是负片语义（默认敷铜、画线处清铜），过孔/焊盘按网络自动与平面连接（热焊盘辐条）。内电层上不再用 POUR 对象，分割用折线闭合回路。
+- **信号层→内电层转换配方（API 已验证）**：
+  1. 先删除该内层上的 POUR 铺铜对象（不删则 `modifyLayer` 改型返回 false）；
+  2. `pcb_Layer.modifyLayer(层号, { type: 'PLANE' })`（键名就是 `type`，值 `PLANE`，仅内层可改）；
+  3. 平面网络写在 `LAYER_FILL` 记录每项的 `netName` 上（L15=GND、L16=3V3）；`LAYER_FILL` 不在图元 API 模型里（`pcb_PrimitivePoured/Pour/Fill/Primitive` 均取不到），**只能改 .epcb2 文件里的 netName 后重开文档**；
+  4. `rebuildAllCopperRegions()` 重建：按网络重算几何（同网焊盘自动出热焊盘辐条、异网全出避让孔），**真实网络名（GND/3V3 等 netlist 存在的网络）会被保留**；不存在的假网络名会被回退（实测假名被回退 GND），所以网络名必须用 netlist 里的真名。
+- **验收标准（可复验）**：① `LAYER` 记录 `layerType="PLANE"` 两条；② `LAYER_FILL` 15 的 netName 全为 GND、16 全为 3V3；③ 重建后填充块数按网络自然分化（实测 GND 层 22 块 / 3V3 层 8 块，块数随热焊盘数量变化属正常）；④ `pcb_Drc.check` 0 违例。
+- **改型后网络顺序**：改 netName 后必须重开文档（closeDocument→openDocument→waitForDocumentReady）再重建，直接在旧内存态上重建会用旧几何推导网络。
+- 物理叠层参数（介质厚度/介电常数）与内电层改型相互独立，改型不依赖叠层参数。
+
 ## 用例
 
 - `practice/breath-555/`：TP4056 充电 + 555 呼吸灯（冒烟：原理图 ERC 0 + PCB DRC 0 + Gerber 全链路通过）
