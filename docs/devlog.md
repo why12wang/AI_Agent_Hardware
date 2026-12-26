@@ -209,3 +209,10 @@
 - **坑**：首次改 netName（3V3）后在旧内存态直接重建被回退成 GND——**改文件 netName 后必须 closeDocument→重开再重建**；重建输出的填充 id 每次都变，不能持久引用。
 - **产出**：板型A v5 四件套（Gerber/BOM/PNP/板图）导出，DRC 0；SKILL 新增「内电层硬规则」章节（转换配方+验收标准）。
 - 待续：① 3V3 网络门禁瘦身；② 其余信号网瘦身与豁免清单；③ 物理叠层参数（介质厚度表）；④ 板型B、T1–T3 多模型实测、演示视频、README。
+## 2026-12-26 stepP：L16 内电层按电压分割（3V3 主区 + V1/V2 两个 VBUS 分区）
+
+- **分割画法（已验证）**：`pcb_MathPolygon.createPolygon([x,y,'L',...闭合])` → `pcb_PrimitivePolyline.create('', 16, poly, 20, true)`（net/layer/多边形/线宽/闭合）。分割折线是**无网络铜线**，平面重建时其周围按净空挖出 moat，把铜皮切成独立块。V1=(70,70)-(720,440)（USB 入口供电簇）、V2=(1190,480)-(1400,1920)（右列 VBUS 走廊，y 收到 1920 避开板边）。
+- **分区网络写法**：重建后 LAYER_FILL 每个铜皮块一项；**用 JSON 解析改该项 netName**（ConvertFrom-Json→改 fill[i].netName→ConvertTo-Json -Compress 写回），禁止字符串截拼（会把 "3V3" 拼成 "VBUS3V3" 之类非法名，非法名铜皮在重建时丢失）。改后必须 closeDocument→重开→rebuildAllCopperRegions；**真实网络名按几何匹配跨重建保留**（V1=VBUS 已验证跨多轮重建稳定），热焊盘辐条随之按新网络重算。
+- **重大坑：POLY 折线体 EOF 截断**。`create` 返回 {async:true}，save 后**文件末尾那条记录的 body 可能被截断**成 `HEAD||` 空体墓碑——重开后该折线消失，moat 消失，分区回并主块（此前"改 netName 后 V2 分区丢失"的真因就是 V2 折线体被截断，与 netName 语义无关）。**对策：牺牲记录**——所有 moat 折线建完后再建一个板外小 POLY（(3000,3000)-(3020,3020)，不参与铺铜）垫在文件末尾吸收截断；实测它被截断而 V1/V2 两条 moat 体完好，分区跨重建稳定。
+- **验证配方**：`part_items.ps1` 列 LAYER_FILL 各项 netName/subs 数；POLY 体查文件 `'"type":"POLY"'` 行是否含 `layerId`（空体=墓碑）。终态：L15=GND 全层 22 项；L16=3V3 主区(subs164)+V1 VBUS(subs11)+V2 VBUS(subs16)+3V3 热辐条 6 条+VBUS 热辐条 3 条，DRC 0。
+- 待续：① VREF_3V3 跨板网络表层星形走线+就近过孔（方案未定稿）；② GND/3V3 平面优先重连瘦身（打孔直下平面+删冗余表面走线）；③ 3V3 网络门禁瘦身与豁免清单；④ 物理叠层参数；⑤ 板型B、T1–T3 多模型实测、演示视频、README。

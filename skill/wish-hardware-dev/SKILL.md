@@ -173,6 +173,12 @@
 - **改型后网络顺序**：改 netName 后必须重开文档（closeDocument→openDocument→waitForDocumentReady）再重建，直接在旧内存态上重建会用旧几何推导网络。
 - 物理叠层参数（介质厚度/介电常数）与内电层改型相互独立，改型不依赖叠层参数。
 
+- **分割（多电压平面）硬规则（2026-12-26 实测）**：
+  1. 分割线画法：`pcb_MathPolygon.createPolygon([x,y,'L',...回到起点])` → `pcb_PrimitivePolyline.create('', 层号, poly, 20, true)`——**无网络闭合铜折线**，重建时周围按净空挖 moat 把铜皮切成独立块；矩形坐标要避开板边 ≥10mil、避开焊盘/过孔铜皮（防搭桥）。
+  2. 分区网络：重建后 LAYER_FILL 每铜皮块一项，**必须 JSON 解析整项改 netName**（ConvertFrom-Json → fill[i].netName=真名 → ConvertTo-Json -Compress 回写）；严禁字符串截拼（会拼出 "VBUS3V3" 类非法名）。改后 closeDocument→重开→rebuildAllCopperRegions；真名按几何匹配跨重建保留，热辐条随新网络重算。
+  3. **POLY 折线体 EOF 截断坑**：create 为异步，save 可能把文件末尾最后一条记录 body 截断成空体墓碑（`HEAD||`），重开后折线消失、分区回并主块。**对策：所有 moat 折线建完后，再建一个板外小 POLY（如 (3000,3000)-(3020,3020)）垫底吸收截断**；验收时逐条查 `'"type":"POLY"'` 行含 `layerId` 才算体完好。
+  4. 验收（可复验）：`js/part_items.ps1` 列各 fill 项 netName/subs；分割块 netName=目标电压真名且含该电压焊盘/过孔的热辐条；`pcb_Drc.check` 0 违例。
+
 ## 用例
 
 - `practice/breath-555/`：TP4056 充电 + 555 呼吸灯（冒烟：原理图 ERC 0 + PCB DRC 0 + Gerber 全链路通过）
