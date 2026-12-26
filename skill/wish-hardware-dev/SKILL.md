@@ -152,6 +152,15 @@
 - 导出：PCB 侧 `pcb_ManufactureData.getGerberFile/getBomFile/getPickAndPlaceFile`；原理图侧 `getNetlistFile('名','Protel2')/getBomFile/getPngFile`（**先导出图页标签**）。
 - 检查：`sch_Drc.check(true,false,true)`、`pcb_Drc.check(true,false,false)`（失败取 `checkDetailed()`）。
 
+## 删线与连通门禁（2026-12-26 实测，硬规则）
+
+- **DRC 门禁是删线/改线的唯一真值**：任何走线删除必须"小块（≤8 段）→ DRC → 违规即整块还原 → 存盘"。禁止按图论 keep-set 一次性批量删除（已实测出 69 个 No Connection 破损事故）。
+- **铺铜不计入 API 连通判定**：裸过孔/焊盘落在同网络铺铜内仍报 No Connection；重建铺铜与导出 Gerber 均不消除。因此"焊盘打孔下平面后走线删光"的纯平面态无法 DRC 0——电源/地网络必须保留连通骨架（走线树），过孔是补充平面连接而非替代。
+- **连接优先"拆线端点落在过孔中心"**：沿走线采样净空点 → 原线拆成两段、端点精确落在过孔中心 → 落孔 → 逐孔 DRC 门禁（违规即删孔还原线）。中点搭接连通语义未证实，不用。
+- **过孔净空速算**（12/24 过孔）：对异网走线中心距 ≥18+w/2、对异网过孔 ≥32、对异网焊盘 ≥18+对角半径(hypot(w,h)/2+2)；板边 ≥40。同网走线不算障碍。
+- **过孔 create 参数孔径在前**：`pcb_PrimitiveVia.create(net, x, y, holeDiameter, diameter)`。
+- 删线瘦身顺序：先保护"焊盘→过孔"stub 与直插焊盘，其余段按长到短分块试删；长跑线多为连通桥，删不动属正常（GND 298→266 段即到手收益）。
+
 ## 用例
 
 - `practice/breath-555/`：TP4056 充电 + 555 呼吸灯（冒烟：原理图 ERC 0 + PCB DRC 0 + Gerber 全链路通过）
