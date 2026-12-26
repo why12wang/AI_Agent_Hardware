@@ -2102,7 +2102,7 @@
 {"type":"META","ticket":4323,"id":"META"}||{"title":"2.54-1*8","tags":["连接器","排针"],"source":"cd86958a929d44869c92b64ce7094ee3|0819f05c4eef4c71ace90d822a990e87","images":["https://alimg.szlcsc.com/upload/public/product/middle/20250802/77DFD5754FC32B9E372E13A63891A5C0.jpg"],"attributes":{"LCSC Part Name":"1x8P 间距:2.54mm 方针 直插","Supplier Part":"C5156616","Manufacturer":"ZHOURI(洲日)","Manufacturer Part":"2.54-1*8","Supplier Footprint":"插件,P=2.54mm","JLCPCB Part Class":"Extended Part","Datasheet":"https://item.szlcsc.com/datasheet/2.54-1*8/5790716.html","Supplier":"LCSC","Add into BOM":"yes","Convert to PCB":"yes","Symbol":"91549a35bc884cce","Designator":"U?","Footprint":"632f0f1d4f42e4b7","3D Model":"f5b96e27511e49e38545e53df2320202","3D Model Title":"HDR-TH_8P-P2.54-V-M","3D Model Transform":"807.87244,98.425,0,0,0,0,0,0,-118.11","Pin Structure":"1x8P","Pitch":"2.54mm","Circluar Pins/Square Pins":"方针","Mounting Type":"直插","Number of Rows":"单排","Number of Pins":"8P","Current Rating":"2.5A","Length of Mating Pin":"6mm","Insulation Height":"2.54mm","Length of End Connection Pin":"3mm","Contact Material":"黄铜","Contact Plating":"金","Operating Temperature":"-40℃~+105℃","Name":"={Manufacturer Part}","Description":"插针结构:1x8P;间距:2.54mm;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:8P;额定电流:2.5A;配合针长度:6mm;塑高:2.54mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;","SymbolName":"{\"name\":\"2.54-1*8\",\"uuid\":\"91549a35bc884cce\",\"source\":\"\"}","FootprintName":"{\"name\":\"HDR-TH_8P-P2.54-V-M\",\"uuid\":\"632f0f1d4f42e4b7\",\"source\":\"\"}"}}|
 {"type":"DOCHEAD","ticket":4335}||{"docType":"DEVICE","client":"138b77215f4e5d14","uuid":"f13e1dc58085d4d0","updateTime":1797332866177,"version":"1683732002000","editVersion":"4.1.128","user":{"uuid":"0819f05c4eef4c71ace90d822a990e87","nickname":"LCSC","username":"LCSC","avatar":""}}|
 {"type":"META","ticket":4335,"id":"META"}||{"title":"PZ2.54-1*16","tags":["连接器","排针"],"source":"e7cb3d77efab4005bd8aede2898cd4fd|0819f05c4eef4c71ace90d822a990e87","images":["https://alimg.szlcsc.com/upload/public/product/middle/20230308/3278B8CE2B793D570BAF4AE8676AB61A.jpg"],"attributes":{"LCSC Part Name":"1x16P 间距:2.54mm 方针 直插","Supplier Part":"C5360903","Manufacturer":"ZHOURI(洲日)","Manufacturer Part":"PZ2.54-1*16","Supplier Footprint":"插件,P=2.54mm","JLCPCB Part Class":"Extended Part","Datasheet":"https://item.szlcsc.com/datasheet/PZ2.54-1*16/6180462.html","Supplier":"LCSC","Add into BOM":"yes","Convert to PCB":"yes","Symbol":"0bca01f2e5be126b","Designator":"U?","Footprint":"e18334d0a3b734b1","3D Model":"8bf9bf52ab1b4a9c8444131cb972ade8","3D Model Title":"HDR-TH_16P-P2.54-M-LI-1X16P","3D Model Transform":"1590.1543,92.913,0,0,0,0,0,0,-137.795","Pin Structure":"1x16P","Pitch":"2.54mm","Circluar Pins/Square Pins":"方针","Mounting Type":"直插","Number of Rows":"单排","Number of Pins":"16P","Current Rating":"2.5A","Length of Mating Pin":"6mm","Insulation Height":"2.54mm","Length of End Connection Pin":"3mm","Contact Material":"黄铜","Contact Plating":"金","Operating Temperature":"-40℃~+105℃","Name":"={Manufacturer Part}","Description":"插针结构:1x16P;间距:2.54mm;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:16P;额定电流:2.5A;配合针长度:6mm;塑高:2.54mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;","SymbolName":"{\"name\":\"PZ2.54-1*16\",\"uuid\":\"0bca01f2e5be126b\",\"source\":\"\"}","FootprintName":"{\"name\":\"HDR-TH_16P-P2.54-V-M\",\"uuid\":\"e18334d0a3b734b1\",\"source\":\"\"}"}}|
-{"type":"DOCHEAD","ticket":6}||{"docType":"PCB","client":"0adfe685e235f5e1","uuid":"1c052df343b818c1","updateTime":1798249332399,"version":"1798249332399","editVersion":"4.1.128","user":{"uuid":"0819f05c4eef4c71ace90d822a990e87","nickname":"LCSC","username":"LCSC","avatar":""}}|
+{"type":"DOCHEAD","ticket":6}||{"docType":"PCB","client":"0adfe685e235f5e1","uuid":"1c052df343b818c1","updateTime":1798250699403,"version":"1798250699403","editVersion":"4.1.128","user":{"uuid":"0819f05c4eef4c71ace90d822a990e87","nickname":"LCSC","username":"LCSC","avatar":""}}|
 {"type":"META","ticket":6,"id":"META"}||{"title":"PCB1","parent":"","source":"","board":"764b0aca7137e134","zIndex":null}|
 {"type":"PRIMITIVE","ticket":686,"id":"[\"PRIMITIVE\",\"ALL\"]"}||{"display":true,"pick":false,"transparency":null,"viewMode":null}|
 {"type":"PRIMITIVE","ticket":687,"id":"[\"PRIMITIVE\",\"COMPONENT\"]"}||{"display":true,"pick":true,"transparency":null,"viewMode":null}|
@@ -10252,7 +10252,7 @@
 {"type":"LINE","ticket":18431,"id":"96084d422b6d4e82"}|||
 {"type":"LINE","ticket":18432,"id":"37c1f997705ad782"}|||
 {"type":"LINE","ticket":18433,"id":"b9d7a39ad8fb93ef"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":915.7455,"startY":1181.887,"endX":931.4935,"endY":1197.635,"width":10,"locked":false,"zIndex":-1}|
-{"type":"LINE","ticket":18434,"id":"b84ff59c0cb129fd"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":290.6,"startY":745,"endX":289.7625,"endY":744.88,"width":20,"locked":false,"zIndex":-1}|
+{"type":"LINE","ticket":18434,"id":"b84ff59c0cb129fd"}|||
 {"type":"LINE","ticket":18435,"id":"7d36b6969f52d60c"}|||
 {"type":"LINE","ticket":18436,"id":"285c6e6cff6fdb92"}|||
 {"type":"LINE","ticket":18437,"id":"c6717446d59fbebf"}|||
@@ -10265,7 +10265,7 @@
 {"type":"LINE","ticket":18444,"id":"343e60d23c256d79"}|||
 {"type":"LINE","ticket":18445,"id":"c91b4d3b49f02e15"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1152.4,"startY":800,"endX":1151.9655,"endY":799.998,"width":10,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18446,"id":"7b6be3e81e861570"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1151.9655,"startY":799.998,"endX":1175.5875,"endY":776.376,"width":10,"locked":false,"zIndex":-1}|
-{"type":"LINE","ticket":18447,"id":"9ca4e128ce943e04"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1175.5875,"startY":776.376,"endX":1181.493,"endY":776.376,"width":10,"locked":false,"zIndex":-1}|
+{"type":"LINE","ticket":18447,"id":"9ca4e128ce943e04"}|||
 {"type":"LINE","ticket":18448,"id":"0c8bf4046974ac7c"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1181.493,"startY":776.376,"endX":1187.3985,"endY":770.4705,"width":10,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18449,"id":"b7041f0bd54887f2"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1187.3985,"startY":770.4705,"endX":1307.477,"endY":770.4705,"width":10,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18450,"id":"9a86a571983facb2"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1307.477,"startY":770.4705,"endX":1313.3825,"endY":776.376,"width":10,"locked":false,"zIndex":-1}|
@@ -10275,7 +10275,7 @@
 {"type":"LINE","ticket":18454,"id":"eec5bd05c63b1309"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1392.1225,"startY":737.006,"endX":1429.524,"endY":699.6045,"width":10,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18455,"id":"8d431c6663cb9558"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1429.524,"startY":699.6045,"endX":1430,"endY":700,"width":10,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18456,"id":"0e6be75180bbba29"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":592.4,"startY":660,"endX":592.9115,"endY":660.2345,"width":10,"locked":false,"zIndex":-1}|
-{"type":"LINE","ticket":18457,"id":"2cd581b10a43ec92"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":592.9115,"startY":660.2345,"endX":573.2265,"endY":679.9195,"width":10,"locked":false,"zIndex":-1}|
+{"type":"LINE","ticket":18457,"id":"2cd581b10a43ec92"}|||
 {"type":"LINE","ticket":18458,"id":"9899b94d9e8b0244"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":573.2265,"startY":679.9195,"endX":573.2265,"endY":691.7305,"width":10,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18459,"id":"12e49895cb6a9a29"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":573.2265,"startY":691.7305,"endX":531.888,"endY":733.069,"width":10,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18460,"id":"cd80ac430bbc0dbe"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":2,"startX":531.888,"startY":733.069,"endX":427.5575,"endY":733.069,"width":10,"locked":false,"zIndex":-1}|
@@ -10285,8 +10285,8 @@
 {"type":"LINE","ticket":18464,"id":"2facf2da799aebb4"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":337.0065,"startY":675.9825,"endX":317.3215,"endY":675.9825,"width":20,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18465,"id":"e1538dca9b85895f"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":317.3215,"startY":675.9825,"endX":293.6995,"endY":699.6045,"width":20,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18466,"id":"81f7ef59871db884"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":293.6995,"startY":699.6045,"endX":293.6995,"endY":709.447,"width":20,"locked":false,"zIndex":-1}|
-{"type":"LINE","ticket":18467,"id":"e4356a19a0697582"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":293.6995,"startY":709.447,"endX":289.7625,"endY":713.384,"width":20,"locked":false,"zIndex":-1}|
-{"type":"LINE","ticket":18468,"id":"8da28575bad0f6f3"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":289.7625,"startY":713.384,"endX":289.7625,"endY":744.88,"width":20,"locked":false,"zIndex":-1}|
+{"type":"LINE","ticket":18467,"id":"e4356a19a0697582"}|||
+{"type":"LINE","ticket":18468,"id":"8da28575bad0f6f3"}|||
 {"type":"LINE","ticket":18469,"id":"967da87b9719a738"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":520.3,"startY":1150,"endX":520.077,"endY":1150.391,"width":20,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18470,"id":"f1bee915bc078d37"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":520.077,"startY":1150.391,"endX":500.392,"endY":1150.391,"width":20,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":18471,"id":"b70a84c6cda731cf"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":500.392,"startY":1150.391,"endX":486.6125,"endY":1164.1705,"width":20,"locked":false,"zIndex":-1}|
@@ -21419,4 +21419,35 @@
 {"type":"LINE","ticket":68544,"id":"c26861ae356a7c12"}||{"partitionId":"","groupId":0,"netName":"SWDIO","layerId":2,"startX":955.12,"startY":797.28,"endX":974.8,"endY":777.6,"width":10,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":68545,"id":"899a99ac675691d0"}||{"partitionId":"","groupId":0,"netName":"SWDIO","layerId":2,"startX":974.8,"startY":777.6,"endX":974.8,"endY":754.72,"width":10,"locked":false,"zIndex":-1}|
 {"type":"LINE","ticket":68573,"id":"f6a242a6d1c34097"}||{"partitionId":"","groupId":0,"netName":"SWDIO","layerId":2,"startX":70,"startY":1700,"endX":162.92,"endY":1607.08,"width":10,"locked":false,"zIndex":-1}|
-{"type":"LINE","ticket":68574,"id":"4f2dca91f924783e"}||{"partitionId":"","groupId":0,"netName":"SWDIO","layerId":2,"startX":162.92,"startY":1607.08,"endX":329.13,"endY":1607.08,"width":10,"locked":false,"zIndex":-1}
+{"type":"LINE","ticket":68574,"id":"4f2dca91f924783e"}||{"partitionId":"","groupId":0,"netName":"SWDIO","layerId":2,"startX":162.92,"startY":1607.08,"endX":329.13,"endY":1607.08,"width":10,"locked":false,"zIndex":-1}|
+{"type":"VIA","ticket":68593,"id":"f5e3a75b4ef4ec32"}|||
+{"type":"VIA","ticket":68604,"id":"4ef0f42975f6405f"}|||
+{"type":"LINE","ticket":68605,"id":"03b2d651795aae95"}|||
+{"type":"LINE","ticket":68616,"id":"c7024d9627b194e2"}|||
+{"type":"LINE","ticket":68617,"id":"58861d7465ae37c3"}|||
+{"type":"LINE","ticket":68618,"id":"c28492bffde41100"}|||
+{"type":"LINE","ticket":68621,"id":"3be0d57624809aac"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":592.9115,"startY":660.2345,"endX":573.2265,"endY":679.9195,"width":10,"locked":false,"zIndex":-1}|
+{"type":"VIA","ticket":68635,"id":"fdf81092aa08e18b"}|||
+{"type":"LINE","ticket":68636,"id":"a51495a8e3114e6f"}|||
+{"type":"LINE","ticket":68637,"id":"88fb78551561eb44"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1152.4,"startY":800,"endX":1176.024,"endY":776.376,"width":10,"locked":false,"zIndex":-1}|
+{"type":"LINE","ticket":68638,"id":"74a7a6dd81b67fc7"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1176.024,"startY":776.376,"endX":1176.4,"endY":776,"width":10,"locked":false,"zIndex":-1}|
+{"type":"LINE","ticket":68640,"id":"4c1c95df3171b549"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1175.5875,"startY":776.376,"endX":1176.024,"endY":776.376,"width":10,"locked":false,"zIndex":-1}|
+{"type":"LINE","ticket":68641,"id":"5632d57205d4ffba"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":1176.024,"startY":776.376,"endX":1181.493,"endY":776.376,"width":10,"locked":false,"zIndex":-1}|
+{"type":"VIA","ticket":68662,"id":"8e0d3f6aeecc7861"}|||
+{"type":"LINE","ticket":68663,"id":"c55e8754a9c3f995"}|||
+{"type":"VIA","ticket":68684,"id":"d3db3a76ce7319f7"}|||
+{"type":"LINE","ticket":68685,"id":"244645bd6760f520"}|||
+{"type":"VIA","ticket":68706,"id":"1253e6133ff8ca1e"}|||
+{"type":"VIA","ticket":68726,"id":"8969bc154b31f530"}|||
+{"type":"VIA","ticket":68746,"id":"17b9c96afcae459e"}|||
+{"type":"VIA","ticket":68784,"id":"4ac6f7f78d92acff"}|||
+{"type":"LINE","ticket":68785,"id":"91727470764cef04"}|||
+{"type":"LINE","ticket":68786,"id":"a3fd993a2d9c586d"}|||
+{"type":"LINE","ticket":68787,"id":"c7dd61ee2a736a0f"}|||
+{"type":"LINE","ticket":68789,"id":"2e3ad2f01182f218"}|||
+{"type":"LINE","ticket":68790,"id":"551de9f02447e4c6"}|||
+{"type":"LINE","ticket":68794,"id":"35a9194f64ed51ed"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":293.6995,"startY":709.447,"endX":289.7625,"endY":713.384,"width":20,"locked":false,"zIndex":-1}|
+{"type":"LINE","ticket":68845,"id":"dd04499389fe3ccd"}|||
+{"type":"LINE","ticket":68846,"id":"45aee79e3aef0e3b"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":290.6,"startY":745,"endX":289.7622,"endY":744.8803,"width":20,"locked":false,"zIndex":-1}|
+{"type":"LINE","ticket":68847,"id":"23f55dec1206d7c9"}|||
+{"type":"LINE","ticket":68850,"id":"ca8c9cb92fcd67fb"}||{"partitionId":"","groupId":0,"netName":"3V3","layerId":1,"startX":289.76,"startY":713.38,"endX":289.76,"endY":744.88,"width":20,"locked":false,"zIndex":-1}
