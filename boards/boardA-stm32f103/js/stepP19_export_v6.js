@@ -1,0 +1,21 @@
+// stepP19: 导出 v6 四件套（分割+瘦身后）
+const p = await eda.dmt_Project.getCurrentProjectInfo();
+const pcbUuid = p.data[0].pcb.uuid;
+const tabId = await eda.dmt_EditorControl.openDocument(pcbUuid);
+await eda.dmt_EditorControl.waitForDocumentReady(tabId);
+await eda.dmt_EditorControl.activateDocument(tabId);
+const out = {};
+const passed = await eda.pcb_Drc.check(true, false, false);
+out.drcPassed = passed;
+const gerber = await eda.pcb_ManufactureData.getGerberFile('boardA-v6-gerber');
+if (gerber) out.gerberSaved = await eda.sys_FileSystem.saveFileToFileSystem('U:\\AI_Agent_Hardware\\runs\\boardA-stm32f103\\boardA-v6-gerber.zip', gerber);
+const bom = await eda.pcb_ManufactureData.getBomFile('boardA-v6-pcb-bom', 'csv');
+if (bom) out.bomSaved = await eda.sys_FileSystem.saveFileToFileSystem('U:\\AI_Agent_Hardware\\runs\\boardA-stm32f103\\boardA-v6-pcb-bom.csv', bom);
+const pnp = await eda.pcb_ManufactureData.getPickAndPlaceFile('boardA-v6-pnp', 'csv');
+if (pnp) out.pnpSaved = await eda.sys_FileSystem.saveFileToFileSystem('U:\\AI_Agent_Hardware\\runs\\boardA-stm32f103\\boardA-v6-pnp.csv', pnp);
+await eda.pcb_Document.zoomToBoardOutline();
+await new Promise(r => setTimeout(r, 1500));
+const img = await eda.dmt_EditorControl.getCurrentRenderedAreaImage(tabId);
+if (img) out.pngSaved = await eda.sys_FileSystem.saveFileToFileSystem('U:\\AI_Agent_Hardware\\runs\\boardA-stm32f103\\boardA-v6-pcb.png', img);
+out.saved = await eda.pcb_Document.save();
+return out;
